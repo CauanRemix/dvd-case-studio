@@ -1,0 +1,32 @@
+<dialog id="gifd" class="win" aria-labelledby="gt">
+  <h2 id="gt">GIF girando <i><button type="button" id="gx" class="x" aria-label="Fechar">✕</button></i></h2>
+  <div class="pad cl">
+    <div class="gtabs" role="radiogroup" aria-label="Opções do GIF">
+      <label class="pill"><input type="radio" name="gmode" value="std" checked><span>Padrão</span></label>
+      <label class="pill"><input type="radio" name="gmode" value="custom"><span>Personalizada</span></label>
+    </div>
+    <div id="gstd">
+      <p class="hint">Escolha a velocidade. Cada prévia gira na velocidade real que o GIF vai ter.</p>
+      <div class="gprev">
+        <label class="gcard" data-gp="slow"><input type="radio" name="gspd" value="slow"><canvas width="96" height="96"></canvas><b>Lenta</b><small></small></label>
+        <label class="gcard" data-gp="std"><input type="radio" name="gspd" value="std" checked><canvas width="96" height="96"></canvas><b>Normal</b><small></small></label>
+        <label class="gcard" data-gp="fast"><input type="radio" name="gspd" value="fast"><canvas width="96" height="96"></canvas><b>Rápida</b><small></small></label>
+      </div>
+    </div>
+    <div id="gcus" hidden>
+      <div class="gcus-grid">
+        <div class="gcard one"><canvas id="gcv" width="112" height="112"></canvas><small id="gcvt"></small></div>
+        <div class="gfields">
+          <label>Tempo por volta: <output id="gperv"></output><input type="range" id="gper" min="2" max="12" step=".5" value="5"></label>
+          <label>Suavidade: <output id="gfpsv"></output><input type="range" id="gfps" min="8" max="20" step="1" value="15"></label>
+          <label>Tamanho <select id="gsize"><option value="320">Pequeno (320 px)</option><option value="480" selected>Médio (480 px)</option><option value="640">Grande (640 px)</option><option value="800">Enorme (800 px)</option></select></label>
+          <label>Sentido <select id="gdir"><option value="1" selected>A frente vai para a direita</option><option value="-1">A frente vai para a esquerda</option></select></label>
+        </div>
+      </div>
+    </div>
+    <label class="gbg">Fundo do GIF <select id="gbg"><option value="transparent" selected>Transparente</option><option value="white">Branco</option><option value="black">Preto</option><option value="gray">Cinza escuro</option></select></label>
+    <p class="hint" id="ginfo"></p>
+    <div id="gprog" hidden><progress id="gbar" max="100" value="0"></progress> <span id="gtxt"></span> <button class="gel sm" id="gcancel" type="button">Cancelar</button></div>
+    <button class="gel go" id="gmake" type="button">Gerar GIF</button>
+  </div>
+</dialog>

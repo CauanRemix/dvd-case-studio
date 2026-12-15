@@ -1,0 +1,25 @@
+/* ============================================================
+   GIF GIRANDO: botão ao lado do Gerar PNG e janela com as prévias
+   ============================================================ */
+.row2{display:flex;gap:8px}
+.row2 .go{flex:1;margin-top:4px;padding:11px 6px;font-size:15px}
+#gifd{width:min(640px,94vw)}
+.gtabs{display:flex;gap:8px;margin-bottom:8px}
+.gprev{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.gcard{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px;border:2px solid transparent;border-radius:12px;background:rgba(255,255,255,.35);cursor:pointer;text-align:center}
+.gcard.one{cursor:default}
+.gcard input{position:absolute;opacity:0;pointer-events:none}
+.gcard canvas{width:100%;max-width:170px;aspect-ratio:1;border-radius:8px;background:repeating-conic-gradient(rgba(0,0,0,.08) 0 25%,rgba(255,255,255,.4) 0 50%) 0 0/14px 14px}
+.gcard.sel{border-color:#ffd54a;box-shadow:0 0 0 2px rgba(255,213,74,.45)}
+.gcard small{opacity:.8}
+.gcus-grid{display:grid;grid-template-columns:minmax(0,220px) 1fr;gap:12px;align-items:start}
+.gfields{display:grid;gap:8px}
+.gfields label,.gbg{display:flex;flex-direction:column;gap:2px;font-weight:600}
+.gbg{margin-top:10px}
+#gprog:not([hidden]){display:flex;align-items:center;gap:8px;margin:8px 0;flex-wrap:wrap}
+#gprog{align-items:center;gap:8px;margin:8px 0;flex-wrap:wrap}
+#gprog progress{flex:1;min-width:120px}
+#gifd input[type=range]{color-scheme:light}
+#gmake{margin-top:6px}
+@media (max-width:560px){.gprev{grid-template-columns:1fr 1fr 1fr;gap:6px}.gcus-grid{grid-template-columns:1fr}}
+

@@ -1,0 +1,12 @@
+<dialog id="info" class="win" aria-labelledby="it">
+  <h2 id="it">Medidas e janela de corte <i><button type="button" id="ix" class="x" aria-label="Fechar">✕</button></i></h2>
+  <div class="pad cl">
+    <div class="row"><label class="pill"><input type="radio" name="itab" value="c" checked><span>Capa</span></label><label class="pill"><input type="radio" name="itab" value="d"><span>Disco</span></label></div>
+    <div id="ipc" style="margin-top:10px"><p id="measC" class="hint" style="padding:0 0 8px"></p>
+      <small class="cap">As linhas mostram onde ficam contra-capa, lombada e frente.</small>
+      <canvas id="gw" class="gc"></canvas></div>
+    <div id="ipd" style="margin-top:10px" hidden><p id="measD" class="hint" style="padding:0 0 8px"></p>
+      <small class="cap">Círculo externo = corte, anel azul = miolo, centro = furo.</small>
+      <canvas id="gd" class="gc" style="max-width:300px;margin:6px auto 0"></canvas></div>
+  </div>
+</dialog>

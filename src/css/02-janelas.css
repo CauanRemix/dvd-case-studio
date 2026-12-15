@@ -1,0 +1,44 @@
+/* ============================================================
+   JANELAS: caixas com título, botões de minimizar/fechar, barra de tarefas, diálogos
+   ============================================================ */
+.win{background:var(--glass);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid var(--edge);border-radius:14px;box-shadow:0 10px 32px rgba(0,60,120,.3),inset 0 1px 0 #fff;overflow:hidden}
+.win>h2{margin:0;padding:7px 12px;font-size:14px;color:#fff;display:flex;align-items:center;gap:6px;text-shadow:0 1px 2px rgba(0,40,90,.7);background:linear-gradient(#7fd8ff,#2aa0e6 50%,#1488d6 51%,#4cc2f7)}
+.win>h2 i{margin-left:auto;display:flex;gap:4px}
+.win>h2 i b{width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#9be0ff 60%,#2b9fe0);border:1px solid #fff}
+.win>h2 i b:last-child{background:radial-gradient(circle at 35% 30%,#ffd0c4,#ff6a45 60%,#c92a10)}
+.pad{padding:12px 14px}
+#resw{margin-top:16px}
+dialog.win{padding:0;width:min(560px,94vw);max-height:90vh;overflow:auto;color:var(--ink);margin:auto}
+dialog.win::backdrop{background:rgba(0,25,55,.4);backdrop-filter:blur(3px)}
+.x{width:22px;height:22px;border-radius:50%;border:1px solid #fff;background:radial-gradient(circle at 35% 30%,#ffd0c4,#ff6a45 60%,#c92a10);color:#fff;font:bold 12px/1 Verdana,sans-serif;cursor:pointer;padding:0}
+/* janelas */
+.win{position:relative}
+@media (min-width:881px){.win.view{position:sticky}}
+.wb{margin-left:auto;display:flex;gap:3px}
+.wb button{min-width:24px;height:20px;padding:0 6px;border:1px solid rgba(255,255,255,.55);border-radius:4px;background:rgba(255,255,255,.2);color:var(--tbx,#fff);font:bold 11px/1 Verdana,sans-serif;cursor:pointer}
+.wb button:hover{background:rgba(255,255,255,.4)}
+.wb .b-x{background:rgba(214,64,44,.85);color:#fff}
+.win.min>.cl,.win.min>.split{display:none}
+.win.max{position:fixed;inset:8px 8px 52px;z-index:60;width:auto;max-height:none;margin:0;display:flex;flex-direction:column}
+.win.max>.cl{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column}
+.win.max #stage{flex:1;height:auto!important;min-height:200px;resize:none}
+.split{position:absolute;top:0;right:0;width:7px;height:100%;cursor:col-resize;z-index:3}
+.split:hover{background:rgba(255,255,255,.35)}
+@media (max-width:880px){.split{display:none}}
+main[data-c*="p"],main[data-c*="v"]{grid-template-columns:1fr}
+main[data-c="v"] #pw{max-width:560px;width:100%;margin:0 auto}
+#stage{resize:vertical;overflow:hidden}
+fieldset>legend{cursor:pointer;user-select:none}
+fieldset>legend::before{content:"▾ ";font-size:11px}
+fieldset.col>legend::before{content:"▸ "}
+fieldset.col>*:not(legend){display:none}
+#tbar{position:fixed;left:0;right:0;bottom:0;height:42px;z-index:70;display:flex;align-items:center;gap:8px;padding:0 10px 0 6px;background:linear-gradient(rgba(255,255,255,.4),rgba(30,80,130,.55) 50%,rgba(10,45,90,.75));border-top:1px solid rgba(255,255,255,.7);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff;font-size:12px}
+#orb{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.8);cursor:pointer;padding:0;background:radial-gradient(circle at 35% 25%,#fff,#8fe0ff 30%,#1f8ad6 65%,#0a4f9a);box-shadow:0 0 10px rgba(120,210,255,.8)}
+#chips{display:flex;gap:6px;flex:1;overflow:auto}
+.chip{height:30px;padding:0 12px;border-radius:4px;border:1px solid rgba(255,255,255,.6);background:linear-gradient(rgba(255,255,255,.6),rgba(160,200,235,.4));color:#06284a;font:bold 12px "Trebuchet MS",Verdana,sans-serif;cursor:pointer;white-space:nowrap}
+#clk{font-weight:bold;text-shadow:0 1px 2px #000}
+body:not([data-skin=aero]) #tbar{background:var(--glass);border-top:1px solid var(--edge);color:var(--ink)}
+body:not([data-skin=aero]) #clk{text-shadow:none}
+body:not([data-skin=aero]) #orb{background:radial-gradient(circle at 35% 25%,#fff,var(--sl2,#8fe0ff) 55%,var(--sl3,#1f8ad6));box-shadow:none}
+body:not([data-skin=aero]) .chip{background:linear-gradient(var(--bt1),var(--bt3));color:var(--btx);border-color:var(--bc)}
+

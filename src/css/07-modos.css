@@ -1,0 +1,17 @@
+/* ============================================================
+   MODOS: compacto e leve
+   ============================================================ */
+/* compacto */
+body.compact{font-size:13px}
+body.compact .pad{padding:8px 10px}
+body.compact fieldset{margin-bottom:6px;padding:4px 8px 8px}
+body.compact legend{font-size:12px}
+body.compact .pill span,body.compact .gel{padding:3px 9px;font-size:12px}
+body.compact .drop{padding:7px 6px;margin-bottom:5px}
+body.compact .win>h2{padding:4px 10px;font-size:13px}
+body.compact main{gap:10px}
+body.compact h1{font-size:26px}
+body.compact .cd{width:44px;height:44px}body.compact .cd::after{inset:16px}
+body.lite .win,body.lite #tbar,body.lite .vp-cam{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+body.lite .cd,body.lite .tape span{animation:none!important}
+

@@ -1,0 +1,51 @@
+/* ============================================================
+   TEMAS: Aero, PS2, Wii e Xbox (cada tema só muda cores e formas)
+   ============================================================ */
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:none}
+body:not([data-skin=aero]) #bg{display:block}
+body:not([data-skin=aero]) .bub,body:not([data-skin=aero])::after{display:none}
+header{flex-wrap:wrap}.skins{margin-left:auto}.new{margin-left:6px}
+body:not([data-skin=aero]) .gel,body:not([data-skin=aero]) .pill span{background:linear-gradient(var(--bt1),var(--bt2) 50%,var(--bt3) 51%,var(--bt4));border-color:var(--bc);color:var(--btx);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 2px 4px rgba(0,0,0,.3)}
+body:not([data-skin=aero]) .pill input:checked+span,body:not([data-skin=aero]) .gel.go{background:linear-gradient(var(--sl1),var(--sl2) 50%,var(--sl3) 51%,var(--sl4));border-color:var(--slc);color:var(--sltx)}
+body:not([data-skin=aero]) .win>h2{background:linear-gradient(var(--tb1),var(--tb2) 50%,var(--tb3) 51%,var(--tb4));color:var(--tbx);text-shadow:none}
+body:not([data-skin=aero]) .win>h2 i b,body:not([data-skin=aero]) .win>h2 i b:last-child{background:var(--tb2);border-color:var(--tbx);opacity:.8}
+body:not([data-skin=aero]) .tape,body:not([data-skin=aero]) .drop,body:not([data-skin=aero]) .card,body:not([data-skin=aero]) select{background:var(--glass);color:var(--ink);border-color:var(--edge)}
+body:not([data-skin=aero]) .drop.ok{border-color:var(--slc)}
+body:not([data-skin=aero]) #stage{background:repeating-conic-gradient(var(--chk) 0 25%,transparent 0 50%) 0 0/24px 24px,radial-gradient(circle at 50% 35%,rgba(255,255,255,.1),transparent)}
+body[data-skin=ps2]{background:#02030a;font-family:"Segoe UI",Arial,sans-serif;--ink:#d9e6ff;--glass:rgba(6,12,40,.74);--edge:rgba(120,165,255,.5);--chk:rgba(255,255,255,.07);--bt1:#2a3f8f;--bt2:#1a2b6e;--bt3:#101c52;--bt4:#223678;--bc:#6f9bff;--btx:#e6efff;--sl1:#e8f0ff;--sl2:#a9c4ff;--sl3:#7fa6ff;--sl4:#c4d8ff;--slc:#fff;--sltx:#0a1a52;--tb1:#3b55c0;--tb2:#1b2e86;--tb3:#101e63;--tb4:#26409e;--tbx:#fff}
+body[data-skin=ps2] h1{font-style:normal;font-weight:300;letter-spacing:7px;color:#e6efff;text-shadow:0 0 16px #7ea4ff}
+body[data-skin=wii]{background:#e8eef2;--ink:#42565f;--glass:rgba(255,255,255,.88);--edge:#cfdbe2;--chk:rgba(0,0,0,.05);--bt1:#fff;--bt2:#f1f5f7;--bt3:#e1e8ec;--bt4:#f7fafb;--bc:#aab9c2;--btx:#3a7aa0;--sl1:#8fd6ff;--sl2:#4fb8f0;--sl3:#2fa2e6;--sl4:#6cc8f6;--slc:#1b86c4;--sltx:#fff;--tb1:#f8fbfc;--tb2:#e8eff2;--tb3:#dbe5ea;--tb4:#eef3f5;--tbx:#3a7aa0}
+body[data-skin=wii] h1{font-style:normal;color:#37a5e3;text-shadow:0 2px 0 #fff,0 5px 12px rgba(80,120,150,.3)}
+body[data-skin=wii] .win>h2{text-shadow:0 1px 0 #fff}
+body[data-skin=wii] .new{background:radial-gradient(circle at 35% 30%,#b8ecff,#4fb8f0 60%,#2a8fd0);color:#fff}
+body[data-skin=wii]::after{display:block;left:-5%;right:-5%;bottom:-40px;height:110px;border-radius:50% 50% 0 0/100% 100% 0 0;background:radial-gradient(circle at 12% 40%,#fff 0 18px,#cfe3ee 19px 22px,transparent 23px),radial-gradient(circle at 88% 40%,#fff 0 18px,#cfe3ee 19px 22px,transparent 23px),linear-gradient(#fff,#dde6eb);box-shadow:0 -4px 18px rgba(80,110,130,.25)}
+body[data-skin=xbox]{background:#030603;font-family:Verdana,"Trebuchet MS",sans-serif;--ink:#d3f2c8;--glass:rgba(6,14,6,.76);--edge:rgba(100,200,60,.55);--chk:rgba(255,255,255,.06);--bt1:#2d4a22;--bt2:#1d3315;--bt3:#12220d;--bt4:#254018;--bc:#6fcf3c;--btx:#d9ffc9;--sl1:#c9ff9a;--sl2:#7fe030;--sl3:#4fb814;--sl4:#9be84f;--slc:#e4ffc7;--sltx:#0d2b00;--tb1:#3f7a22;--tb2:#1f4a0e;--tb3:#10300a;--tb4:#2b5a14;--tbx:#e9ffd9}
+body[data-skin=xbox] h1{font-style:normal;letter-spacing:3px;color:#c9ff9a;text-shadow:0 0 18px #6fe03a}
+body[data-skin=xbox] .new{background:radial-gradient(circle at 35% 30%,#d4ffa8,#6fe03a 60%,#2b8a0a);color:#0d2b00}
+/* Aero estilo Windows 7 */
+body[data-skin=aero]::after,body[data-skin=aero] .bub{display:none}
+body[data-skin=aero]{background:radial-gradient(ellipse 60% 40% at 18% 0%,rgba(255,255,255,.5),transparent),radial-gradient(ellipse 50% 40% at 88% 8%,rgba(170,235,255,.55),transparent),linear-gradient(160deg,var(--w1),var(--w2) 42%,var(--w3) 74%,var(--w4)) fixed var(--w2)}
+body[data-skin=aero] h1{font-style:normal;font-weight:normal;letter-spacing:0;text-shadow:0 0 10px rgba(255,255,255,.9),0 2px 6px rgba(0,40,90,.6)}
+body[data-skin=aero] .win{padding:0 6px 6px;border-radius:9px;background:linear-gradient(rgba(255,255,255,.5),rgba(255,255,255,.26));border:1px solid rgba(255,255,255,.85);box-shadow:0 0 0 1px rgba(0,30,60,.55),0 12px 30px rgba(0,20,50,.45),inset 0 0 0 1px rgba(255,255,255,.35)}
+body[data-skin=aero] .win>h2{background:none;color:#0b2540;text-shadow:0 0 8px #fff,0 0 3px #fff;font-weight:normal;padding:6px 4px 5px}
+body[data-skin=aero] .win>.cl{background:rgba(255,255,255,.9);border:1px solid rgba(0,30,60,.45);border-radius:3px;color:#0b2540;--ink:#0b2540}
+body[data-skin=aero] .wb{align-self:flex-start;margin-top:-7px;gap:0;border:1px solid rgba(0,30,60,.55);border-top:0;border-radius:0 0 5px 5px;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
+body[data-skin=aero] .wb button{width:28px;height:19px;min-width:0;padding:0;border:0;border-left:1px solid rgba(0,30,60,.35);border-radius:0;background:linear-gradient(rgba(255,255,255,.8),rgba(190,215,238,.55) 50%,rgba(130,175,218,.6) 51%,rgba(200,230,247,.75));color:#0b2540}
+body[data-skin=aero] .wb .b-x{width:44px;background:linear-gradient(#f6c0b2,#dc664f 50%,#c23a24 51%,#e88c76);color:#fff}
+body[data-skin=aero] .wb button:hover{filter:brightness(1.12)}
+body[data-skin=aero] header p{color:#fff;text-shadow:0 1px 3px rgba(0,30,70,.8)}
+body[data-skin=aero] .tape{background:rgba(255,255,255,.35);color:#06284a}
+body[data-skin=wii]::after{display:none}
+/* Xbox: estilo do menu do dashboard */
+body[data-skin=xbox] .gel,body[data-skin=xbox] .pill span{border-radius:2px;background:linear-gradient(#3a403a,#1b1f1b);border:1px solid #4f5d4f;color:#e5ffd9;letter-spacing:.4px}
+body[data-skin=xbox] .pill input:checked+span,body[data-skin=xbox] .gel.go{background:linear-gradient(90deg,#4fb814,#9be84f);border-color:#c9ff9a;color:#0d2b00}
+body[data-skin=xbox] .win{border-radius:2px;border-left:3px solid #6fcf3c}
+body[data-skin=xbox] .win>h2{border-radius:0;font-weight:normal;letter-spacing:1px;text-transform:lowercase;background:linear-gradient(#050805,#142014);border-bottom:1px solid #6fcf3c}
+body[data-skin=xbox] .wb button{border-radius:0}
+body[data-skin=xbox] h1{text-transform:lowercase}
+body[data-skin=xbox] .cd{animation:none;background:radial-gradient(circle at 35% 30%,#d9ffb0,#6fe03a 45%,#1e6a0a 85%);box-shadow:0 0 24px #6fe03a;box-sizing:border-box}
+body[data-skin=xbox] .cd::after{display:none}
+body[data-skin=xbox] .cd::before{content:"X";position:absolute;inset:0;display:grid;place-items:center;color:#eaffd6;font:bold 28px Verdana,sans-serif;text-shadow:0 0 6px #2b8a0a}
+/* PS2: brilho nas janelas */
+body[data-skin=ps2] .win{box-shadow:0 0 22px rgba(90,130,255,.35),inset 0 1px 0 rgba(160,190,255,.4)}
+

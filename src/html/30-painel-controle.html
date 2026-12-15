@@ -1,0 +1,78 @@
+<main>
+<section class="win" id="pw"><h2>Painel de controle <i class="wb"><button type="button" class="b-min" aria-label="Minimizar" title="Minimizar">–</button><button type="button" class="b-max" aria-label="Maximizar" title="Maximizar">▢</button><button type="button" class="b-x" aria-label="Fechar" title="Fechar">✕</button></i></h2>
+<div class="split" id="split" title="Arraste para ajustar a largura"></div>
+<div class="pad cl">
+  <fieldset><legend>Caixa</legend><div class="row">
+    <label class="pill"><input type="radio" name="type" value="std" checked><span>DVD / PS2 · 13 mm</span></label>
+    <label class="pill"><input type="radio" name="type" value="slim"><span>Slim · 7 mm</span></label>
+    <label class="pill"><input type="radio" name="type" value="cd"><span>C.R CD jewel</span></label>
+    <label class="pill"><input type="radio" name="type" value="glb"><span>C.R DVD</span></label>
+    <label class="pill"><input type="radio" name="type" value="custom"><span>Meu modelo (.glb)</span></label></div>
+    <div class="row" id="cmrow" style="display:none;margin-top:6px;align-items:center"><button class="gel sm" id="cmbtn" type="button" title="Escolha o .glb calibrado (e, se quiser, o .calib.json junto)">Escolher .glb…</button><input type="file" id="cmf" accept=".glb,.json" multiple hidden><small class="cap" id="cmname" style="margin-left:8px"></small></div>
+    <small class="cap">Cor da caixa</small><div class="row sws" id="ccs"></div></fieldset>
+  <fieldset id="finf"><legend>Acabamento</legend><div class="row">
+    <label class="pill"><input type="radio" name="fin" value="none" checked><span>Nenhum</span></label>
+    <label class="pill"><input type="radio" name="fin" value="paper"><span>Papel fosco</span></label>
+    <label class="pill"><input type="radio" name="fin" value="plastic"><span>Plástico brilhante</span></label></div>
+    <div class="row"><label>Intensidade <input type="range" id="fk" min="0" max="1.5" step=".05" value="1"></label></div>
+    <small class="cap">Só na prévia por enquanto (PNG e GIF ainda saem sem o acabamento).</small></fieldset>
+  <fieldset><legend>Imagem da capa <button class="gel sm ib" type="button" data-i="c" aria-label="Medidas e janela de corte da capa" title="Medidas e guias de corte"><svg viewBox="0 0 10 14" aria-hidden="true"><circle cx="5" cy="2.2" r="1.7"/><rect x="3" y="5.2" width="4" height="8" rx="1.3"/></svg></button></legend>
+    <div class="row"><label class="pill"><input type="radio" name="src" value="one" checked><span>Imagem única</span></label><label class="pill"><input type="radio" name="src" value="parts"><span>Partes separadas</span></label></div>
+    <small class="cap">Copie a imagem e aperte <b>Ctrl+V</b> com o mouse sobre a caixa (ou clique em <b>Colar</b>).</small>
+    <div id="onebox" style="margin-top:8px">
+    <div class="drop" id="dz1" tabindex="0" role="group" aria-label="Capa completa: cole, arraste ou escolha um arquivo"><b>Capa completa</b><small>contra-capa + lombada + frente</small><span class="dz-act"><button type="button" class="gel sm" data-paste title="Cola a imagem copiada (ou aperte Ctrl+V)">📋 Colar</button><button type="button" class="gel sm" data-browse title="Escolher um arquivo no computador">📁 Arquivo</button></span><input type="file" accept="image/*" hidden></div>
+    <label class="ck"><input type="checkbox" id="only"> Minha imagem é só a frente</label></div>
+    <div id="partsbox" style="margin-top:8px" hidden>
+      <div class="drop" id="dz3" tabindex="0" role="group" aria-label="Frente: cole, arraste ou escolha um arquivo"><b>Frente</b><small>cole, arraste ou escolha</small><span class="dz-act"><button type="button" class="gel sm" data-paste title="Cola a imagem copiada (ou aperte Ctrl+V)">📋 Colar</button><button type="button" class="gel sm" data-browse title="Escolher um arquivo no computador">📁 Arquivo</button></span><input type="file" accept="image/*" hidden></div>
+      <div class="drop" id="dz4" tabindex="0" role="group" aria-label="Lombada: cole, arraste ou escolha um arquivo"><b>Lombada</b><small>cole, arraste ou escolha</small><span class="dz-act"><button type="button" class="gel sm" data-paste title="Cola a imagem copiada (ou aperte Ctrl+V)">📋 Colar</button><button type="button" class="gel sm" data-browse title="Escolher um arquivo no computador">📁 Arquivo</button></span><input type="file" accept="image/*" hidden></div>
+      <div class="drop" id="dz5" tabindex="0" role="group" aria-label="Contra-capa: cole, arraste ou escolha um arquivo"><b>Contra-capa</b><small>cole, arraste ou escolha</small><span class="dz-act"><button type="button" class="gel sm" data-paste title="Cola a imagem copiada (ou aperte Ctrl+V)">📋 Colar</button><button type="button" class="gel sm" data-browse title="Escolher um arquivo no computador">📁 Arquivo</button></span><input type="file" accept="image/*" hidden></div></div>
+    <label class="ck">Ajuste das partes <select id="fit"><option value="stretch">Esticar (não corta nada)</option><option value="cover">Preencher (corta as sobras)</option></select></label>
+    <label class="ck"><input type="checkbox" id="mar"> Borda preta sobre a arte (imita a caixa real)</label></fieldset>
+  <fieldset><legend>Disco <button class="gel sm ib" type="button" data-i="d" aria-label="Medidas e janela de corte do disco" title="Medidas e guias de corte"><svg viewBox="0 0 10 14" aria-hidden="true"><circle cx="5" cy="2.2" r="1.7"/><rect x="3" y="5.2" width="4" height="8" rx="1.3"/></svg></button></legend>
+    <div class="drop" id="dz2" tabindex="0" role="group" aria-label="Arte do disco: cole, arraste ou escolha um arquivo"><b>Arte do disco</b><small>só a frente · cole, arraste ou escolha</small><span class="dz-act"><button type="button" class="gel sm" data-paste title="Cola a imagem copiada (ou aperte Ctrl+V)">📋 Colar</button><button type="button" class="gel sm" data-browse title="Escolher um arquivo no computador">📁 Arquivo</button></span><input type="file" accept="image/*" hidden></div>
+    <label class="ck"><input type="checkbox" id="holo" checked> Verso holográfico do disco</label>
+    <small class="cap">Cor do verso holográfico</small><div class="row sws" id="hcs"></div>
+    </fieldset>
+  <fieldset><legend>Cena</legend><div class="row">
+    <label class="pill"><input type="radio" name="mode" value="case" checked><span>Caixa</span></label>
+    <label class="pill"><input type="radio" name="mode" value="disc"><span>Disco</span></label>
+    <label class="pill"><input type="radio" name="mode" value="both"><span>Caixa + disco</span></label></div>
+    <div class="row" style="margin-top:8px"><label class="pill"><input type="radio" name="dpos" value="back" checked><span>Disco atrás</span></label><label class="pill"><input type="radio" name="dpos" value="front"><span>Na frente</span></label><label class="pill"><input type="radio" name="dpos" value="side"><span>Ao lado</span></label></div></fieldset>
+  <fieldset><legend>Ângulo</legend><small class="cap" id="angcap">Escolha um ângulo</small><div class="row">
+    <button class="gel sm" data-a="0.6,0" type="button">3/4 frente</button>
+    <button class="gel sm" data-a="0,0" type="button">Frente</button>
+    <button class="gel sm" data-a="-0.55,0" type="button">3/4 direita</button>
+    <button class="gel sm" data-a="1.5708,0" type="button">Lombada</button></div>
+    <small class="cap">Contra-capa (atrás)</small>
+    <div class="row"><button class="gel sm" id="flip" type="button">↻ Virar</button>
+    <button class="gel sm" data-a="2.59,0" type="button">Costas 3/4 (lombada)</button>
+    <button class="gel sm" data-a="3.1416,0" type="button">Costas</button>
+    <button class="gel sm" data-a="3.69,0" type="button">Costas 3/4</button></div>
+    <label>Zoom <input type="range" id="zm" min=".6" max="1.8" step=".02" value="1.2"></label>
+    <div class="row"><button class="gel sm" id="rzoom" type="button" title="Voltar o zoom ao padrão">↺ Zoom</button><button class="gel sm" id="rang" type="button" title="Voltar ao ângulo 3/4 frente">↺ Ângulo</button></div>
+    <label class="ck"><input type="checkbox" id="sh"> Sombra suave no chão</label>
+    <label class="ck">Tamanho do PNG
+      <select id="size"><option value="1600">Médio</option><option value="2400" selected>Grande</option><option value="3200">Máximo</option></select></label></fieldset>
+  <fieldset><legend>Luz</legend><small class="cap" id="lcap">Escolha a direção da luz</small><div class="row">
+    <button class="gel sm" data-l="500,140,160" type="button">Direita</button>
+    <button class="gel sm" data-l="-500,140,160" type="button">Esquerda</button>
+    <button class="gel sm" data-l="0,100,500" type="button">Frente</button>
+    <button class="gel sm" data-l="0,500,150" type="button">Cima</button>
+    <button class="gel sm" data-l="250,120,-400" type="button">Contraluz</button>
+    <button class="gel sm" data-lp="mine" type="button">Minha luz</button></div>
+    <label>Brilho da luz <input type="range" id="br" min=".1" max="1.8" step=".02" value="1"></label>
+    <label>Brilho do plástico <input type="range" id="gl" min="0" max="1" step=".02" value=".35"></label>
+    <button class="gel sm" id="rlight" type="button" title="Direção, brilho da luz e brilho do plástico voltam ao padrão">↺ Restaurar luz</button></fieldset>
+  <fieldset><legend>Desempenho</legend><div class="row">
+    <label class="pill"><input type="radio" name="q" value="l"><span>Leve</span></label>
+    <label class="pill"><input type="radio" name="q" value="m" checked><span>Médio</span></label>
+    <label class="pill"><input type="radio" name="q" value="h"><span>Alto</span></label></div>
+    <small class="cap">Vale só para a prévia. O PNG sempre sai em qualidade máxima.</small>
+    <label class="ck"><input type="checkbox" id="lazy" checked> Desenhar só quando mexer</label>
+    <label class="ck"><input type="checkbox" id="anim" checked> Animar o fundo dos temas</label>
+    <label class="ck"><input type="checkbox" id="lite"> Modo leve (sem desfoque e sem animações)</label>
+    <label class="ck"><input type="checkbox" id="swaprb"> Cores trocadas? Inverter vermelho e azul na visualização</label></fieldset>
+  <div class="row2"><button class="gel go" id="gen" type="button">Gerar PNG</button><button class="gel go" id="gifb" type="button" title="Gera um GIF animado do modelo girando">🎞 Gerar GIF girando</button></div>
+  <div class="row" style="margin-top:6px"><button class="gel sm" id="expglb" type="button" title="Baixa o modelo 3D da caixa com a sua arte">⬇ Exportar modelo 3D (.glb)</button><button class="gel sm" id="rall" type="button" title="Zoom, luz, ângulo e câmera voltam ao padrão">↺ Restaurar tudo</button></div>
+  <p class="hint" id="msg" role="status">Sem imagem? A prévia usa uma capa de exemplo.</p>
+</div></section>
