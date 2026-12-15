@@ -86,7 +86,4 @@ O botão **Manual** dentro do calibrador explica cada controle. Os modelos de `m
 - O botão "Exportar modelo 3D (.glb)" não funciona para o modelo próprio.
 - O código-fonte do motor Rust não está neste repositório: só o WebAssembly compilado (`src/engine/engine.wasm`).
 - No modelo próprio, o PNG e o GIF são capturados da GPU (WebGL), não do motor Rust; podem sair um pouco diferentes dos modelos de fábrica.
-
-## Licença
-
-Defina aqui a licença do projeto.
+  
